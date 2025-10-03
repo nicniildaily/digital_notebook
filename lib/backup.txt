@@ -1,0 +1,51 @@
+Column(
+          mainAxisAlignment: MainAxisAlignment.end,
+          crossAxisAlignment: CrossAxisAlignment.end,
+
+          children: [
+            ElevatedButton.icon(
+              onPressed: () {
+                print('before adding: $classes');
+                setState(() {
+                  classes.add('chemistry');
+                  print('after adding: $classes');
+                });
+              },
+              icon: Icon(Icons.add_circle_outline),
+
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.purpleAccent,
+                foregroundColor: Colors.black,
+                padding: EdgeInsets.all(5),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+              ),
+              label: Text('Click me'),
+            ),
+            Expanded(
+              child: ListView.builder(
+                itemCount: classes.length,
+                itemBuilder: (context, index) {
+                  String item = classes[index];
+                  return Text(item);
+                },
+              ),
+            ),
+          ],
+        ),
+
+
+
+
+
+        
+                body: Stack(
+          children: [
+            Container(height: 300, decoration: BoxDecoration(color: Colors.black)),
+            Positioned(
+              bottom: 200,
+              top: 200,
+              right: 100,
+              child: Icon(Icons.wordpress_outlined, size: 200, color: Colors.green),
+            ),
+          ],
+        ),
